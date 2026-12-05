@@ -1,0 +1,25 @@
+name: Marcella Share
+description: Publish this repo's deck or web tool to share.marcellafoundation.org (Marcella-Foundation repos only).
+author: Marcella Foundation
+branding:
+  icon: share-2
+  color: green
+inputs:
+  working-directory:
+    description: Folder (inside the repo) that holds share.json and the site, if it is not the repo root.
+    required: false
+    default: .
+  endpoint:
+    description: For testing this action only. Leave it unset.
+    required: false
+    default: https://share.marcellafoundation.org
+outputs:
+  url:
+    description: The item's link, e.g. https://share.marcellafoundation.org/ltcc-presentation/
+  slug:
+    description: The item's slug.
+  version:
+    description: The version number this run published.
+runs:
+  using: node24
+  main: dist/index.js

@@ -1,0 +1,10 @@
+# .github/workflows/share.yml
+name: Share
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { id-token: write, contents: read }
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Marcella-Foundation/share-action@v1

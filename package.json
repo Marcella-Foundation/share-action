@@ -1,0 +1,20 @@
+{
+  "name": "share-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Publish a repo to Marcella Share (share.marcellafoundation.org) from GitHub Actions.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/index.js -o dist --license licenses.txt",
+    "test": "node --test test/*.test.js",
+    "all": "npm test && npm run build"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/exec": "^3.0.0"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.45.0"
+  }
+}
